@@ -1,0 +1,26 @@
+! Security Hardening Template
+! Infrastructure as Code
+!
+service password-encryption
+no ip domain-lookup
+ip domain-name internal.lan
+!
+! SSH Configuration
+crypto key generate rsa modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+!
+! Disable unused services
+no ip http server
+no ip http secure-server
+no cdp run
+!
+! Port Security on Access Ports
+interface GigabitEthernet0/2
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security aging time 2
+!
+end

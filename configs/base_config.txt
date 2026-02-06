@@ -1,0 +1,23 @@
+! Standard Base Configuration for Cisco Switches
+hostname {{hostname}}
+!
+banner motd ^C
+UNAUTHORIZED ACCESS TO THIS NETWORK DEVICE IS PROHIBITED.
+ALL LOGINS ARE MONITORED.
+^C
+!
+interface GigabitEthernet0/1
+ description Uplink to Core
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description Student Workstation
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+!
+line vty 0 4
+ transport input ssh
+ login local
+!
+end
